@@ -5,12 +5,12 @@
 <title>AI 产品动态 · 12月1日晚报</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%230a84ff%22%2F%3E%3Cpath%20d%3D%22M17%2021h30M17%2032h30M17%2043h19%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <meta name="robots" content="noindex">
-<meta name="build" content="mx4ncbk3">
+<meta name="build" content="mx4qj06q">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI 产品动态 · 12月1日晚报">
-<meta property="og:description" content="共 9 条 · NVIDIA · 本地 AI 栈更新，OpenShell 智能体沙箱接入 Perplexity 与 ServiceNow；Google · Antigravity 重置全部 Gemini 额度并开放外部调用 AGY；NVIDIA · 开源 GeoNeMo 工具包，用智能体加速卫星数据分析">
+<meta property="og:description" content="共 11 条 · 阶跃星辰 · 确认 Step 5 正式版可通过 OpenRouter 调用；DeepSeek · 公开 DeepInfer 昇腾生产环境优化代码；Google · Antigravity 重置全部 Gemini 额度并开放外部调用 AGY">
 <meta property="og:url" content="https://tanghao-y.github.io/ai-digest/2026-12-01-pm/">
-<meta property="og:image" content="https://tanghao-y.github.io/ai-digest/2026-12-01-pm/02.jpg">
+<meta property="og:image" content="https://tanghao-y.github.io/ai-digest/2026-12-01-pm/11.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root { --bg: #f2f2f7; --card: #fff; --ink: #1c1c1e; --ink2: #3a3a3c; --mute: #8e8e93; --line: rgba(60,60,67,.14);
@@ -203,53 +203,71 @@
 <div class="tabs"><div class="col"><nav class="strip"><a href="#c1" data-c="1">Agent 与产品</a><a href="#c2" data-c="2">模型发布</a><a href="#c3" data-c="3">公司动态</a></nav></div></div>
 <main class="col">
   <div class="bento">
-      <a href="#n2" class="hero" style="--tint-day: 76 82 71; --tint-night: 26 28 24"><img src="02.jpg" alt="">
+      <a href="#n5" class="hero lt" style="--tint-day: 252 252 252; --tint-night: 252 252 252"><img src="11.jpg" alt="">
+        <span class="tx"><span class="firm"><span>阶跃星辰</span><span class="at">21:30</span></span><span class="head">确认 Step 5 正式版可通过 OpenRouter 调用</span></span></a>
+      <div class="duo">
+      <a href="#n3" class="mini" style="--tint-day: 76 82 71; --tint-night: 26 28 24"><img src="02.jpg" alt="" loading="lazy">
         <span class="tx"><span class="firm"><span>NVIDIA · <time datetime="2026-12-01T10:00:00.000Z">12月1日 18:00</time></span></span><span class="head">本地 AI 栈更新，OpenShell 智能体沙箱接入 Perplexity 与 ServiceNow</span></span></a>
-      <a href="#n7" class="wide lt" style="--tint-day: 242 242 242; --tint-night: 242 242 242"><img src="07.jpg" alt="" loading="lazy">
+      <a href="#n9" class="mini lt" style="--tint-day: 242 242 242; --tint-night: 242 242 242"><img src="07.jpg" alt="" loading="lazy">
         <span class="tx"><span class="firm"><span>OpenAI · <time datetime="2026-12-01T07:39:00.000Z">12月1日 15:39</time></span></span><span class="head">据报新一轮融资遇阻，改为 1.25 万亿美元估值募 200 亿美元</span></span></a>
+      </div>
+      <a href="#n1" class="tall" style="--tint-day: 45 88 190; --tint-night: 29 57 124"><img src="10.jpg" alt="" loading="lazy">
+        <span class="tx"><span class="firm"><span>DeepSeek</span><span class="at">21:30</span></span><span class="head">公开 DeepInfer 昇腾生产环境优化代码</span></span></a>
     </div>
     <ol class="toc">
-      <li><a href="#n1"><span class="num">01</span><span class="grow"><span class="firm">Google</span>Antigravity 重置全部 Gemini 额度并开放外部调用 AGY</span><time datetime="2026-12-01T09:30:00.000Z">12月1日 17:30</time></a></li>
-      <li><a href="#n3"><span class="num">02</span><span class="grow"><span class="firm">NVIDIA</span>开源 GeoNeMo 工具包，用智能体加速卫星数据分析</span><time datetime="2026-12-01T10:00:00.000Z">12月1日 18:00</time></a></li>
-      <li><a href="#n4"><span class="num">03</span><span class="grow"><span class="firm">NVIDIA</span>Nemotron 4 Super 等开放模型发布预告</span><time datetime="2026-12-01T10:00:00.000Z">12月1日 18:00</time></a></li>
-      <li><a href="#n5"><span class="num">04</span><span class="grow"><span class="firm">百度</span>开源文心 Unlimited SVG 矢量图形模型</span><time datetime="2026-12-01T07:35:00.000Z">12月1日 15:35</time></a></li>
-      <li><a href="#n6"><span class="num">05</span><span class="grow"><span class="firm">Netflix</span>Glownet 模型把 8-bit SDR 素材转为 16-bit HDR</span><time datetime="2026-12-01T08:30:00.000Z">12月1日 16:30</time></a></li>
-      <li><a href="#n8"><span class="num">06</span><span class="grow"><span class="firm">NVIDIA</span>联手 SpaceX 推出 Vera Rubin NVL72 太空计算平台</span><time datetime="2026-12-01T10:00:00.000Z">12月1日 18:00</time></a></li>
-      <li><a href="#n9"><span class="num">07</span><span class="grow"><span class="firm">NVIDIA</span>与 Cerebras 达成多年期推理合作</span><time datetime="2026-12-01T10:00:00.000Z">12月1日 18:00</time></a></li>
+      <li><a href="#n2"><span class="num">01</span><span class="grow"><span class="firm">Google</span>Antigravity 重置全部 Gemini 额度并开放外部调用 AGY</span><time datetime="2026-12-01T09:30:00.000Z">12月1日 17:30</time></a></li>
+      <li><a href="#n4"><span class="num">02</span><span class="grow"><span class="firm">NVIDIA</span>开源 GeoNeMo 工具包，用智能体加速卫星数据分析</span><time datetime="2026-12-01T10:00:00.000Z">12月1日 18:00</time></a></li>
+      <li><a href="#n6"><span class="num">03</span><span class="grow"><span class="firm">NVIDIA</span>Nemotron 4 Super 等开放模型发布预告</span><time datetime="2026-12-01T10:00:00.000Z">12月1日 18:00</time></a></li>
+      <li><a href="#n7"><span class="num">04</span><span class="grow"><span class="firm">百度</span>开源文心 Unlimited SVG 矢量图形模型</span><time datetime="2026-12-01T07:35:00.000Z">12月1日 15:35</time></a></li>
+      <li><a href="#n8"><span class="num">05</span><span class="grow"><span class="firm">Netflix</span>Glownet 模型把 8-bit SDR 素材转为 16-bit HDR</span><time datetime="2026-12-01T08:30:00.000Z">12月1日 16:30</time></a></li>
+      <li><a href="#n10"><span class="num">06</span><span class="grow"><span class="firm">NVIDIA</span>联手 SpaceX 推出 Vera Rubin NVL72 太空计算平台</span><time datetime="2026-12-01T10:00:00.000Z">12月1日 18:00</time></a></li>
+      <li><a href="#n11"><span class="num">07</span><span class="grow"><span class="firm">NVIDIA</span>与 Cerebras 达成多年期推理合作</span><time datetime="2026-12-01T10:00:00.000Z">12月1日 18:00</time></a></li>
     </ol>
   
     <h3 class="cat" data-c="1" id="c1">Agent 与产品</h3>
     
-    <article id="n1" data-k="g9lyek" data-cat="Agent 与产品">
+    <article id="n1" data-k="88jd55" data-cat="Agent 与产品">
+      <figure class="gal"><div class="slides"><a href="https://mp.weixin.qq.com/s/8Y1J1SYx3F6qTCtIlD3pWg" target="_blank" rel="noopener"><img src="10.jpg" alt=""></a><a href="https://mp.weixin.qq.com/s/8Y1J1SYx3F6qTCtIlD3pWg" target="_blank" rel="noopener"><img src="10-2.jpg" alt="" loading="lazy"></a><a href="https://mp.weixin.qq.com/s/8Y1J1SYx3F6qTCtIlD3pWg" target="_blank" rel="noopener"><img src="10-3.jpg" alt="" loading="lazy"></a></div><span class="dots"><i class="on"></i><i></i><i></i></span></figure>
+      <div class="body">
+        <div class="meta"><time datetime="2026-12-01T12:22:00.000Z">12月1日 20:22</time><span class="new">21:30 更新</span></div>
+        <h4>DeepSeek · 公开 DeepInfer 昇腾生产环境优化代码</h4>
+        <input class="x" type="checkbox" id="m1"><label class="sum" for="m1"><p>DeepSeek 在此前已开源的 DeepInfer 基础上，公布了用于昇腾 950DT 的生产环境优化代码，并新增昇腾上的输入处理和输出生成性能数据。DeepSeek 称，这套代码已承接 DeepSeek V4.1 Flash 的大规模线上流量。</p><span class="more">更多</span></label>
+        <div class="actions">
+          <a class="chip" href="https://mp.weixin.qq.com/s/8Y1J1SYx3F6qTCtIlD3pWg" target="_blank" rel="noopener"><span class="host">mp.weixin.qq.com</span><span>↗</span></a>
+          <button class="chip share" type="button" data-url="https://mp.weixin.qq.com/s/8Y1J1SYx3F6qTCtIlD3pWg" data-title="DeepSeek · 公开 DeepInfer 昇腾生产环境优化代码">分享</button>
+        </div>
+      </div>
+    </article>
+    <article id="n2" data-k="g9lyek" data-cat="Agent 与产品">
       
       <div class="body">
         <div class="meta"><time datetime="2026-12-01T09:30:00.000Z">12月1日 17:30</time></div>
         <h4>Google · Antigravity 重置全部 Gemini 额度并开放外部调用 AGY</h4>
-        <input class="x" type="checkbox" id="m1"><label class="sum" for="m1"><p>Antigravity 负责人 Varun Mohan 宣布为所有用户重置 Gemini 模型额度，并允许从其他智能体框架调用 AGY；Gemini 3.8 Flash 和 Argon 等模型将退出，算力集中到使用最多的 Neon 上。</p><span class="more">更多</span></label>
+        <input class="x" type="checkbox" id="m2"><label class="sum" for="m2"><p>Antigravity 负责人 Varun Mohan 宣布为所有用户重置 Gemini 模型额度，并允许从其他智能体框架调用 AGY；Gemini 3.8 Flash 和 Argon 等模型将退出，算力集中到使用最多的 Neon 上。</p><span class="more">更多</span></label>
         <div class="actions">
           <a class="chip" href="https://www.ithome.com/1/035/177.htm" target="_blank" rel="noopener"><span class="host">ithome.com</span><span>↗</span></a>
           <button class="chip share" type="button" data-url="https://www.ithome.com/1/035/177.htm" data-title="Google · Antigravity 重置全部 Gemini 额度并开放外部调用 AGY">分享</button>
         </div>
       </div>
     </article>
-    <article id="n2" data-k="fpx6mv" data-cat="Agent 与产品">
+    <article id="n3" data-k="fpx6mv" data-cat="Agent 与产品">
       <figure><a href="https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/" target="_blank" rel="noopener"><img src="02.jpg" alt="" loading="lazy"></a></figure>
       <div class="body">
         <div class="meta"><time datetime="2026-12-01T10:00:00.000Z">12月1日 18:00</time></div>
         <h4>NVIDIA · 本地 AI 栈更新，OpenShell 智能体沙箱接入 Perplexity 与 ServiceNow</h4>
-        <input class="x" type="checkbox" id="m2"><label class="sum" for="m2"><p>GTC 华盛顿站上，NVIDIA 称 OpenShell 沙箱运行时（支持用户自定义安全策略）将进入 Perplexity Portable Computer（本周晚些时候开启 beta）和 ServiceNow 的 Arc 桌面智能体，并更新 DGX Spark 八机集群与多款开源模型。</p><span class="more">更多</span></label>
+        <input class="x" type="checkbox" id="m3"><label class="sum" for="m3"><p>GTC 华盛顿站上，NVIDIA 称 OpenShell 沙箱运行时（支持用户自定义安全策略）将进入 Perplexity Portable Computer（本周晚些时候开启 beta）和 ServiceNow 的 Arc 桌面智能体，并更新 DGX Spark 八机集群与多款开源模型。</p><span class="more">更多</span></label>
         <div class="actions">
           <a class="chip" href="https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/" target="_blank" rel="noopener"><span class="host">blogs.nvidia.com</span><span>↗</span></a>
           <button class="chip share" type="button" data-url="https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/" data-title="NVIDIA · 本地 AI 栈更新，OpenShell 智能体沙箱接入 Perplexity 与 ServiceNow">分享</button>
         </div>
       </div>
     </article>
-    <article id="n3" data-k="glyytu" data-cat="Agent 与产品">
+    <article id="n4" data-k="glyytu" data-cat="Agent 与产品">
       <figure><a href="https://blogs.nvidia.com/blog/geonemo-open-toolkit/" target="_blank" rel="noopener"><img src="03.jpg" alt="" loading="lazy"></a></figure>
       <div class="body">
         <div class="meta"><time datetime="2026-12-01T10:00:00.000Z">12月1日 18:00</time></div>
         <h4>NVIDIA · 开源 GeoNeMo 工具包，用智能体加速卫星数据分析</h4>
-        <input class="x" type="checkbox" id="m3"><label class="sum" for="m3"><p>GeoNeMo 包含智能体技能与工具、cuGeo/cuRF 加速库、参考设计和微调工具，用于构建地理空间基础模型与智能体；AWS、Esri、Planet Labs 等正在探索使用。</p><span class="more">更多</span></label>
+        <input class="x" type="checkbox" id="m4"><label class="sum" for="m4"><p>GeoNeMo 包含智能体技能与工具、cuGeo/cuRF 加速库、参考设计和微调工具，用于构建地理空间基础模型与智能体；AWS、Esri、Planet Labs 等正在探索使用。</p><span class="more">更多</span></label>
         <div class="actions">
           <a class="chip" href="https://blogs.nvidia.com/blog/geonemo-open-toolkit/" target="_blank" rel="noopener"><span class="host">blogs.nvidia.com</span><span>↗</span></a>
           <button class="chip share" type="button" data-url="https://blogs.nvidia.com/blog/geonemo-open-toolkit/" data-title="NVIDIA · 开源 GeoNeMo 工具包，用智能体加速卫星数据分析">分享</button>
@@ -258,36 +276,48 @@
     </article>
     <h3 class="cat" data-c="2" id="c2">模型发布</h3>
     
-    <article id="n4" data-k="1rwwmsd" data-cat="模型发布">
+    <article id="n5" data-k="10n74cs" data-cat="模型发布">
+      <figure><a href="https://x.com/StepFun_ai/status/2127750315470618872" target="_blank" rel="noopener"><img src="11.jpg" alt="" loading="lazy"></a></figure>
+      <div class="body">
+        <div class="meta"><time datetime="2026-12-01T13:03:00.000Z">12月1日 21:03</time><span class="new">21:30 更新</span></div>
+        <h4>阶跃星辰 · 确认 Step 5 正式版可通过 OpenRouter 调用</h4>
+        <input class="x" type="checkbox" id="m5"><label class="sum" for="m5"><p>此前在 Qoder 现身的是早期版本；阶跃星辰现已确认，开发者可在 OpenRouter 将预览版切换为 stepfun/step-5，沿用现有工作流。据阶跃星辰公布的数据，正式版的 Artificial Analysis 综合指数较预览版从 29 升至 40，每项任务的输出 token 数减少 53%。</p><span class="more">更多</span></label>
+        <div class="actions">
+          <a class="chip" href="https://x.com/StepFun_ai/status/2127750315470618872" target="_blank" rel="noopener"><span class="host">x.com</span><span>↗</span></a>
+          <button class="chip share" type="button" data-url="https://x.com/StepFun_ai/status/2127750315470618872" data-title="阶跃星辰 · 确认 Step 5 正式版可通过 OpenRouter 调用">分享</button>
+        </div>
+      </div>
+    </article>
+    <article id="n6" data-k="1rwwmsd" data-cat="模型发布">
       <figure><a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener"><img src="04.jpg" alt="" loading="lazy"></a></figure>
       <div class="body">
         <div class="meta"><time datetime="2026-12-01T10:00:00.000Z">12月1日 18:00</time></div>
         <h4>NVIDIA · Nemotron 4 Super 等开放模型发布预告</h4>
-        <input class="x" type="checkbox" id="m4"><label class="sum" for="m4"><p>NVIDIA 宣布一批面向企业与行业的开放模型，其中 Nemotron 4 Super 将于 2027 年初首发，主打编码和企业知识工作等智能体任务，吞吐量最高提升 5 倍；同时推出 Model Risk Bench 风险评估套件。</p><span class="more">更多</span></label>
+        <input class="x" type="checkbox" id="m6"><label class="sum" for="m6"><p>NVIDIA 宣布一批面向企业与行业的开放模型，其中 Nemotron 4 Super 将于 2027 年初首发，主打编码和企业知识工作等智能体任务，吞吐量最高提升 5 倍；同时推出 Model Risk Bench 风险评估套件。</p><span class="more">更多</span></label>
         <div class="actions">
           <a class="chip" href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener"><span class="host">nvidianews.nvidia.com</span><span>↗</span></a>
           <button class="chip share" type="button" data-url="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" data-title="NVIDIA · Nemotron 4 Super 等开放模型发布预告">分享</button>
         </div>
       </div>
     </article>
-    <article id="n5" data-k="n2ik7p" data-cat="模型发布">
+    <article id="n7" data-k="n2ik7p" data-cat="模型发布">
       
       <div class="body">
         <div class="meta"><time datetime="2026-12-01T07:35:00.000Z">12月1日 15:35</time></div>
         <h4>百度 · 开源文心 Unlimited SVG 矢量图形模型</h4>
-        <input class="x" type="checkbox" id="m5"><label class="sum" for="m5"><p>基于 DeepSeek-OCR，可把照片、截图、户型图、零件图和论文结构图还原为可编辑的 SVG 矢量代码。</p><span class="more">更多</span></label>
+        <input class="x" type="checkbox" id="m7"><label class="sum" for="m7"><p>基于 DeepSeek-OCR，可把照片、截图、户型图、零件图和论文结构图还原为可编辑的 SVG 矢量代码。</p><span class="more">更多</span></label>
         <div class="actions">
           <a class="chip" href="https://www.ithome.com/1/035/053.htm" target="_blank" rel="noopener"><span class="host">ithome.com</span><span>↗</span></a>
           <button class="chip share" type="button" data-url="https://www.ithome.com/1/035/053.htm" data-title="百度 · 开源文心 Unlimited SVG 矢量图形模型">分享</button>
         </div>
       </div>
     </article>
-    <article id="n6" data-k="bymc9o" data-cat="模型发布">
+    <article id="n8" data-k="bymc9o" data-cat="模型发布">
       <figure><a href="https://www.ithome.com/1/035/083.htm" target="_blank" rel="noopener"><img src="06.jpg" alt="" loading="lazy"></a></figure>
       <div class="body">
         <div class="meta"><time datetime="2026-12-01T08:30:00.000Z">12月1日 16:30</time></div>
         <h4>Netflix · Glownet 模型把 8-bit SDR 素材转为 16-bit HDR</h4>
-        <input class="x" type="checkbox" id="m6"><label class="sum" for="m6"><p>Glownet 可扩大动态范围与色域，并把分辨率提升到 4K。</p><span class="more">更多</span></label>
+        <input class="x" type="checkbox" id="m8"><label class="sum" for="m8"><p>Glownet 可扩大动态范围与色域，并把分辨率提升到 4K。</p><span class="more">更多</span></label>
         <div class="actions">
           <a class="chip" href="https://www.ithome.com/1/035/083.htm" target="_blank" rel="noopener"><span class="host">ithome.com</span><span>↗</span></a>
           <button class="chip share" type="button" data-url="https://www.ithome.com/1/035/083.htm" data-title="Netflix · Glownet 模型把 8-bit SDR 素材转为 16-bit HDR">分享</button>
@@ -296,36 +326,36 @@
     </article>
     <h3 class="cat" data-c="3" id="c3">公司动态</h3>
     
-    <article id="n7" data-k="1pmwbma" data-cat="公司动态">
+    <article id="n9" data-k="1pmwbma" data-cat="公司动态">
       <figure><a href="https://www.ithome.com/1/035/056.htm" target="_blank" rel="noopener"><img src="07.jpg" alt="" loading="lazy"></a></figure>
       <div class="body">
         <div class="meta"><time datetime="2026-12-01T07:39:00.000Z">12月1日 15:39</time></div>
         <h4>OpenAI · 据报新一轮融资遇阻，改为 1.25 万亿美元估值募 200 亿美元</h4>
-        <input class="x" type="checkbox" id="m7"><label class="sum" for="m7"><p>据《金融时报》报道，OpenAI 此前计划以至少 1.4 万亿美元估值募资 300 亿美元，现下调目标并延长投资者参与窗口期。</p><span class="more">更多</span></label>
+        <input class="x" type="checkbox" id="m9"><label class="sum" for="m9"><p>据《金融时报》报道，OpenAI 此前计划以至少 1.4 万亿美元估值募资 300 亿美元，现下调目标并延长投资者参与窗口期。</p><span class="more">更多</span></label>
         <div class="actions">
           <a class="chip" href="https://www.ithome.com/1/035/056.htm" target="_blank" rel="noopener"><span class="host">ithome.com</span><span>↗</span></a>
           <button class="chip share" type="button" data-url="https://www.ithome.com/1/035/056.htm" data-title="OpenAI · 据报新一轮融资遇阻，改为 1.25 万亿美元估值募 200 亿美元">分享</button>
         </div>
       </div>
     </article>
-    <article id="n8" data-k="gfl6kt" data-cat="公司动态">
+    <article id="n10" data-k="gfl6kt" data-cat="公司动态">
       <figure><a href="https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex" target="_blank" rel="noopener"><img src="08.jpg" alt="" loading="lazy"></a></figure>
       <div class="body">
         <div class="meta"><time datetime="2026-12-01T10:00:00.000Z">12月1日 18:00</time></div>
         <h4>NVIDIA · 联手 SpaceX 推出 Vera Rubin NVL72 太空计算平台</h4>
-        <input class="x" type="checkbox" id="m8"><label class="sum" for="m8"><p>双方联合设计 Kyber Galaxy 轨道数据中心基础设施，内置 Rubin GPU 与 Vera CPU，计划 2027 年通过 SpaceX 火箭发射。</p><span class="more">更多</span></label>
+        <input class="x" type="checkbox" id="m10"><label class="sum" for="m10"><p>双方联合设计 Kyber Galaxy 轨道数据中心基础设施，内置 Rubin GPU 与 Vera CPU，计划 2027 年通过 SpaceX 火箭发射。</p><span class="more">更多</span></label>
         <div class="actions">
           <a class="chip" href="https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex" target="_blank" rel="noopener"><span class="host">nvidianews.nvidia.com</span><span>↗</span></a>
           <button class="chip share" type="button" data-url="https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex" data-title="NVIDIA · 联手 SpaceX 推出 Vera Rubin NVL72 太空计算平台">分享</button>
         </div>
       </div>
     </article>
-    <article id="n9" data-k="1nu4zzh" data-cat="公司动态">
+    <article id="n11" data-k="1nu4zzh" data-cat="公司动态">
       <figure><a href="https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference" target="_blank" rel="noopener"><img src="09.jpg" alt="" loading="lazy"></a></figure>
       <div class="body">
         <div class="meta"><time datetime="2026-12-01T10:00:00.000Z">12月1日 18:00</time></div>
         <h4>NVIDIA · 与 Cerebras 达成多年期推理合作</h4>
-        <input class="x" type="checkbox" id="m9"><label class="sum" for="m9"><p>把 NVIDIA 加速计算和 Dynamo 推理框架与 Cerebras 晶圆级芯片结合，预填充与解码分别交给更合适的芯片，用分离式推理加速智能体。</p><span class="more">更多</span></label>
+        <input class="x" type="checkbox" id="m11"><label class="sum" for="m11"><p>把 NVIDIA 加速计算和 Dynamo 推理框架与 Cerebras 晶圆级芯片结合，预填充与解码分别交给更合适的芯片，用分离式推理加速智能体。</p><span class="more">更多</span></label>
         <div class="actions">
           <a class="chip" href="https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference" target="_blank" rel="noopener"><span class="host">nvidianews.nvidia.com</span><span>↗</span></a>
           <button class="chip share" type="button" data-url="https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference" data-title="NVIDIA · 与 Cerebras 达成多年期推理合作">分享</button>
