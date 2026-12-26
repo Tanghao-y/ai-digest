@@ -194,7 +194,7 @@
   }
 </style>
 <script>document.documentElement.classList.add('js');
-  try { localStorage.removeItem('digest-theme'); } catch (e) {}   // left by the old manual theme switch</script>
+  try { localStorage.removeItem('digest-theme'); localStorage.removeItem('digest-vote-token'); } catch (e) {}</script>
 </head><body>
 <header class="col" id="top">
   <div class="bar"><a class="back" href="../"><svg viewBox="0 0 12 20" width="10" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg><span>往期</span></a></div>
@@ -271,55 +271,49 @@
 
 
   (function () {
-    var KEY = 'digest-vote-token', API = 'https://api.github.com/repos/Tanghao-y/ai-digest-votes', FILE = API + '/contents/votes/2026-12-14-am.json';
+    var KEY = 'digest-hermes-pair', edition = '2026-12-14-am';
     var THUMB = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>', REFRESH = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>';
-    var votes = {}, sha = null, queue = Promise.resolve();
-    function token() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
-    function call(url, tok, opts) {
-      opts = opts || {}; opts.cache = 'no-store';
-      opts.headers = { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json' };
-      return fetch(url, opts);
-    }
-    function pack(text) { return btoa(unescape(encodeURIComponent(text))); }
-    function unpack(b64) { return decodeURIComponent(escape(atob(b64.replace(/\s/g, '')))); }
-    function load() {
-      return call(FILE, token()).then(function (r) {
-        if (r.status === 404) { votes = {}; sha = null; return; }
-        if (!r.ok) throw new Error(r.status);
-        return r.json().then(function (f) { sha = f.sha; votes = JSON.parse(unpack(f.content)) || {}; });
-      });
-    }
-    function save() {
-      var body = { message: '2026-12-14-am', content: pack(JSON.stringify(votes, null, 1)) };
-      if (sha) body.sha = sha;
-      return call(FILE, token(), { method: 'PUT', body: JSON.stringify(body) }).then(function (r) {
-        if (!r.ok) throw new Error(r.status);
-        return r.json().then(function (j) { sha = j.content.sha; });
-      });
+    var votes = {}, saved = {}, queue = Promise.resolve(), pending = {};
+    function pairing() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    async function call(body, code) {
+      var pair = /^(digest_[A-Za-z0-9_-]{43})@([a-z0-9-]+(?:\.[a-z0-9-]+)+)$/.exec(code || pairing());
+      if (!pair) throw new Error('code');
+      var controller = new AbortController(), timer = setTimeout(function () { controller.abort(); }, 20000);
+      try {
+        var response = await fetch('https://' + pair[2] + '/v1/digest/web', {
+          method: 'POST', credentials: 'omit', cache: 'no-store', redirect: 'error', signal: controller.signal,
+          headers: { Authorization: 'Bearer ' + pair[1], 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.assign({ edition: edition }, body))
+        });
+        if (!response.ok) throw new Error(response.status);
+        return await response.json();
+      } finally { clearTimeout(timer); }
     }
     function paint() {
       [].forEach.call(document.querySelectorAll('article[data-k]'), function (a) {
-        var v = (votes[a.getAttribute('data-k')] || {}).v, box = a.querySelector('.vote');
+        var v = votes[a.getAttribute('data-k')], box = a.querySelector('.vote');
         if (!box) return;
         box.querySelector('.up').classList.toggle('on', v === 1);
         box.querySelector('.down').classList.toggle('on', v === -1);
       });
     }
     function cast(a, want) {
-      var k = a.getAttribute('data-k'), link = a.querySelector('.actions a.chip'), box = a.querySelector('.vote');
-      var change = function () {
-        if (votes[k] && votes[k].v === want) delete votes[k];
-        else votes[k] = { v: want, at: new Date().toISOString(), t: a.querySelector('h4').textContent,
-                          u: link ? link.href : '', c: a.getAttribute('data-cat') || '' };
-      };
-      var before = votes[k];
-      change(); paint(); box.classList.remove('err');
-      // One write at a time. If the file changed elsewhere meanwhile, read it again and apply the tap on top.
-      queue = queue.then(save).catch(function () {
-        return load().then(function () { change(); paint(); return save(); });
-      }).catch(function () {
-        if (before) votes[k] = before; else delete votes[k];
-        paint(); box.classList.add('err');
+      var k = a.getAttribute('data-k'), box = a.querySelector('.vote');
+      var next = votes[k] === want ? 0 : want;
+      votes[k] = next;
+      pending[k] = (pending[k] || 0) + 1;
+      paint(); box.classList.remove('err');
+      // Send each tap in order. A failed last write restores the last confirmed value for that item.
+      queue = queue.then(async function () {
+        try {
+          await call({ action: 'vote', key: k, vote: next });
+          saved[k] = next;
+        } catch (e) {
+          if (pending[k] === 1) {
+            votes[k] = saved[k] || 0;
+            paint(); box.classList.add('err'); toast('投票未保存，请重试');
+          }
+        } finally { pending[k]--; }
       });
     }
     function mount() {
@@ -339,24 +333,14 @@
       requestAnimationFrame(function () { requestAnimationFrame(function () { t.classList.add('on'); }); });
       setTimeout(function () { t.classList.remove('on'); setTimeout(function () { t.remove(); }, 300); }, 5000);
     }
-    // Refresh: write a request for Hermes (refresh/request.json, see refresh.mjs). The icon turns for
-    // at least 3 s, then 稍后更新: the news reaches the next edition a few minutes later.
     function refresh() {
-      var REQ = API + '/contents/refresh/request.json';
       var b = document.createElement('button'); b.type = 'button'; b.className = 'refresh'; b.setAttribute('aria-label', '刷新'); b.innerHTML = REFRESH;
       document.querySelector('.tabs .col').appendChild(b);
       b.addEventListener('click', function () {
         if (b.classList.contains('busy')) return;
         b.classList.add('busy');
-        var p = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), at: new Date().toISOString() };
-        var spun = new Promise(function (ok) { setTimeout(ok, 3000); });
-        var sent = call(REQ, token()).then(function (r) {
-          return r.ok ? r.json().then(function (f) { return f.sha; }) : null;
-        }).then(function (sha) {
-          var body = { message: 'refresh ' + p.id, content: pack(JSON.stringify(p)) };
-          if (sha) body.sha = sha;
-          return call(REQ, token(), { method: 'PUT', body: JSON.stringify(body) });
-        }).then(function (r) { return r.ok; }, function () { return false; });
+        var spun = new Promise(function (ok) { setTimeout(ok, 1000); });
+        var sent = call({ action: 'refresh' }).then(function (r) { return r.ok; }, function () { return false; });
         Promise.all([sent, spun]).then(function (r) {
           b.classList.remove('busy');
           toast(r[0] ? '稍后更新' : '刷新失败');
@@ -364,39 +348,41 @@
       });
     }
     function start() {
-      if (!token()) return;
-      call(API, token()).then(function (r) { if (!r.ok) throw new Error(r.status); refresh(); return load(); })
-        .then(function () { mount(); paint(); }).catch(function () {});
+      if (!pairing()) return;
+      call({ action: 'votes' }).then(function (result) {
+        saved = result.votes; votes = Object.assign({}, saved);
+        refresh(); mount(); paint();
+      }).catch(function (e) {
+        toast(e.message === '401' ? '请在 #setup 重新配对日报' : '暂时无法连接 Hermes，仍可阅读日报');
+      });
     }
 
-    // <page>#setup: the panel where the owner pastes the token, or removes it from this device.
     function setup() {
       var wrap = document.createElement('div'); wrap.className = 'setup';
-      wrap.innerHTML = '<div class="box"><div class="line"><input type="password" placeholder="粘贴令牌" autocomplete="off" autocapitalize="off" spellcheck="false">'
-        + '<button type="button" class="ok">保存</button>' + (token() ? '<button type="button" class="off">移除</button>' : '') + '</div><p></p></div>';
+      wrap.innerHTML = '<div class="box"><div class="line"><input type="password" aria-label="日报配对码" placeholder="粘贴日报配对码" autocomplete="off" autocapitalize="off" spellcheck="false">'
+        + '<button type="button" class="ok">保存</button>' + (pairing() ? '<button type="button" class="off">移除</button>' : '') + '</div><p></p></div>';
       document.body.appendChild(wrap);
       var input = wrap.querySelector('input'), msg = wrap.querySelector('p');
       var done = function () { history.replaceState(null, '', location.pathname + location.search); location.reload(); };
-      if (token()) msg.textContent = '这台设备已启用';
+      msg.textContent = pairing() ? '这台设备已启用' : '请使用 Mac 上的 Hermes 日报配对码';
       wrap.addEventListener('click', function (e) { if (e.target === wrap) done(); });
       wrap.querySelector('.ok').addEventListener('click', function () {
         var tok = input.value.trim(); if (!tok) return;
         msg.textContent = '验证中…';
-        call(API, tok).then(function (r) {
-          if (!r.ok) throw new Error(r.status);
-          return r.json();
-        }).then(function (info) {
-          if (info.permissions && info.permissions.push === false) throw new Error('read-only');
+        call({ action: 'votes' }, tok).then(function () {
           try { localStorage.setItem(KEY, tok); } catch (e) { throw new Error('storage'); }
           msg.textContent = '已启用'; setTimeout(done, 700);
         }).catch(function (e) {
-          msg.textContent = e.message === 'read-only' ? '这个令牌只能读，需要内容的读写权限'
-            : e.message === 'storage' ? '这个浏览器不允许保存，换一个浏览器再试' : '令牌无效，或没有这个仓库的权限';
+          msg.textContent = e.message === 'storage' ? '这个浏览器不允许保存，换一个浏览器再试'
+            : e.message === 'code' || e.message === '401' ? '配对码无效，请从 Mac 重新复制' : '无法连接 Hermes，请稍后重试';
         });
       });
       var off = wrap.querySelector('.off');
       if (off) off.addEventListener('click', function () { try { localStorage.removeItem(KEY); } catch (e) {} msg.textContent = '已从这台设备移除'; setTimeout(done, 700); });
     }
+    window.addEventListener('hashchange', function () {
+      if (location.hash === '#setup' && !document.querySelector('.setup')) setup();
+    });
     if (location.hash === '#setup') setup(); else start();
   })();
 

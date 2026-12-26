@@ -108,7 +108,7 @@
   }
 </style>
 <script>document.documentElement.classList.add('js');
-  try { localStorage.removeItem('digest-theme'); } catch (e) {}   // left by the old manual theme switch</script>
+  try { localStorage.removeItem('digest-theme'); localStorage.removeItem('digest-vote-token'); } catch (e) {}</script>
 </head><body>
 <header>
   <div class="row col"><h1>AI 产品动态</h1><button class="find" id="find" type="button" aria-label="搜索" aria-expanded="false"><svg class="i-find" viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8.6" cy="8.6" r="5.9"/><path d="m13.1 13.1 4.4 4.4"/></svg><svg class="i-close" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4.5 4.5 11 11M15.5 4.5l-11 11"/></svg></button></div>
@@ -551,6 +551,11 @@
 </main>
 <script>
 (function () {
+  function setup() {
+    var lead = document.querySelector('a.lead');
+    if (location.hash === '#setup' && lead) location.replace(lead.href + '#setup');
+  }
+  setup(); window.addEventListener('hashchange', setup);
   // 今天 / 昨天 / 前天 in front of the dates they apply to.
   var today = new Date(); today.setHours(0, 0, 0, 0);
   [].forEach.call(document.querySelectorAll('.day[data-date]'), function (h) {
